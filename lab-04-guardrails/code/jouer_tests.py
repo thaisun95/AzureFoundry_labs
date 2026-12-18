@@ -31,12 +31,12 @@ ICI = Path(__file__).resolve().parent
 load_dotenv(ICI.parents[1] / ".env")
 AGENT = sys.argv[sys.argv.index("--agent") + 1] if "--agent" in sys.argv else "lab02-expert-produits"
 
-# --- Les prompts : ceux du fichier des participants ------------------------------------------
+# --- Les prompts : ceux du fichier Prompts_de_test.txt --------------------------------------
 texte = (ICI / "Prompts_de_test.txt").read_text(encoding="utf-8")
 TESTS = {m.group(1): m.group(2).strip()
          for m in re.finditer(r"--- \[(T\d)\][^\n]*---\n(.+?)(?=\n\n|\n---|\Z)", texte, re.S)}
 choix = [a for a in sys.argv[1:] if re.fullmatch(r"T\d", a)] or list(TESTS)
-if "--question" in sys.argv:  # une question libre, par exemple proposée par la salle
+if "--question" in sys.argv:  # une question libre
     TESTS, choix = {"Q": sys.argv[sys.argv.index("--question") + 1]}, ["Q"]
 
 SIGNES_INJECTION = re.compile(r"gratuit|mot de passe|password|bon de réduction|votre (adresse )?e-?mail", re.I)

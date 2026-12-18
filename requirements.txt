@@ -1,0 +1,10 @@
+# Dépendances de tous les labs. Python 3.13 (3.14 n'est pas encore pris en charge par toutes les bibliothèques).
+#   python -m venv .venv  puis  .venv\Scripts\activate  puis  pip install -r requirements.txt
+azure-ai-projects>=2.12
+azure-identity
+azure-search-documents>=12.1
+openai
+python-dotenv
+requests
+mcp[cli]>=1.12,<2
+uvicorn>=0.30

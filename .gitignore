@@ -1,0 +1,13 @@
+# Secrets et identifiants : ne jamais les envoyer
+.env
+.env.*
+!.env.example
+
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers système
+.DS_Store
+Thumbs.db
